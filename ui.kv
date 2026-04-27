@@ -1,0 +1,120 @@
+MDScreenManager:
+    MDScreen:
+        name: 'draw'
+        MDBoxLayout:
+            orientation: 'vertical'
+            MDTopAppBar:
+                id: top_bar
+                title: 'Рисовалка'
+                md_bg_color: app.theme_cls.primaryColor
+                elevation: 2
+                MDTopAppBarLeadingButtonContainer:
+                    MDActionTopAppBarButton:
+                        icon: 'palette'
+                        on_press: app.go_to_settings()
+                MDTopAppBarTrailingButtonContainer:
+                    MDActionTopAppBarButton:
+                        icon: 'brush'
+                        on_press: app.set_mode_pen()
+                    MDActionTopAppBarButton:
+                        icon: 'hexagon'
+                        on_press: app.set_mode_hexagon()
+                    MDActionTopAppBarButton:
+                        icon: 'eraser'
+                        on_press: app.set_mode_eraser()
+                    MDActionTopAppBarButton:
+                        icon: 'trash-can'
+                        on_press: app.clear_canvas()
+            DrawingWidget:
+                id: drawing_widget
+                size_hint: 1, 1
+
+    MDScreen:
+        name: 'settings'
+        md_bg_color: 0.95, 0.95, 0.95, 1
+        MDBoxLayout:
+            orientation: 'vertical'
+            MDTopAppBar:
+                title: 'Настройки'
+                md_bg_color: app.theme_cls.primaryColor
+                elevation: 2
+                MDTopAppBarLeadingButtonContainer:
+                    MDActionTopAppBarButton:
+                        icon: 'arrow-left'
+                        on_press: app.go_to_draw()
+            ScrollView:
+                scroll_distance: 20
+                do_scroll_y: True
+                do_scroll_x: False
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    padding: dp(20)
+                    spacing: dp(20)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    MDCard:
+                        orientation: 'vertical'
+                        padding: dp(15)
+                        spacing: dp(15)
+                        size_hint_y: None
+                        height: dp(320)
+                        elevation: 2
+                        MDLabel:
+                            text: 'Выбор цвета'
+                            font_style: 'Title'
+                            halign: 'center'
+                        MDLabel:
+                            id: label_r
+                            text: 'Красный: 0'
+                        MDSlider:
+                            id: slider_r
+                            min: 0
+                            max: 255
+                            value: 0
+                            step: 1
+                            orientation: 'horizontal'
+                            on_value: app.update_color()
+                            MDSliderHandle
+                            MDSliderValueLabel
+                        MDLabel:
+                            id: label_g
+                            text: 'Зелёный: 0'
+                        MDSlider:
+                            id: slider_g
+                            min: 0
+                            max: 255
+                            value: 0
+                            step: 1
+                            orientation: 'horizontal'
+                            on_value: app.update_color()
+                            MDSliderHandle
+                            MDSliderValueLabel
+                        MDLabel:
+                            id: label_b
+                            text: 'Синий: 0'
+                        MDSlider:
+                            id: slider_b
+                            min: 0
+                            max: 255
+                            value: 0
+                            step: 1
+                            orientation: 'horizontal'
+                            on_value: app.update_color()
+                            MDSliderHandle
+                            MDSliderValueLabel
+                    MDCard:
+                        orientation: 'vertical'
+                        padding: dp(15)
+                        size_hint_y: None
+                        height: dp(100)
+                        elevation: 2
+                        FloatLayout:
+                            MDButton:
+                                style: 'filled'
+                                md_bg_color: 1, 0.2, 0.2, 1
+                                size_hint: None, None
+                                size: dp(200), dp(50)
+                                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                                on_press: app.clear_canvas()
+                                MDButtonText:
+                                    text: 'Очистить холст'
